@@ -7,6 +7,7 @@ ini_set('display_startup_errors', '1');
 error_reporting(E_ALL);
 
 use iutnc\deefy\loader\Psr4ClassLoader;
+use iutnc\deefy\dispatcher\Dispatcher;
 use iutnc\deefy\audio\lists\Album;
 use iutnc\deefy\audio\lists\Playlist;
 use iutnc\deefy\audio\tracks\AlbumTrack;
