@@ -14,14 +14,25 @@ error_reporting(E_ALL);
 use \iutnc\deefy\audio\Playlist;
 use \iutnc\deefy\dispatcher\Dispatcher;
 use \iutnc\deefy\AudioRepository;
-use iutnc\deefy\actions\DefaultAction;
+use \iutnc\deefy\actions\DefaultAction;
+use \iutnc\deefy\actions\CreerPlaylistAction;
+use \iutnc\deefy\actions\AjoutPisteAction;
+use \iutnc\deefy\actions\PlaylistAction;
+
+
+
+
+
 
 $pdo=AudioRepository::setConfig('config.db.ini');
 $repository=AudioRepository::getInstance($pdo);
 
+session_start();
 
 $disp=new Dispatcher();
 $disp->addDispatch('default',DefaultAction::class);
 $disp->addDispatch('ajoutPiste',AjoutPisteAction::class);
+$disp->addDispatch('creerPlaylist',CreerPlaylistAction::class);
+$disp->addDispatch('playlist',PlaylistAction::class);
 
 echo $disp->run();

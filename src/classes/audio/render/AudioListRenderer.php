@@ -13,10 +13,26 @@ class AudioListRenderer implements Renderer {
     }
 
     public function render(int $selector = 1): string {
-        $pistes = "";
-        foreach($this->al->__get("pistes") as $track) {
-            $pistes .= "{$track->__get("numero")} - {$track->__get("titre")} (from {$track->__get("album")})</p>";
-        }
-        return "<p>{$this->al->__get("nom")} - {$this->al->__get("nb")} pistes pour une durée de {$this->al->__get("dureeT")}s : <br> {$pistes} <br> ";
+
+    $pistes = "";
+
+    foreach($this->al->__get("pistes") as $track) {
+
+        $pistes .= "
+            <strong>{$track->__get('titre')}</strong><br>
+
+            <audio controls>
+                <source src='../audio/{$track->__get('audio')}' type='audio/mpeg'>
+            </audio>
+
+            <br><br>
+        ";
     }
+
+    return "<a href='?action=playlist&id={$this->al->__get("id")}'>
+            {$this->al->__get("nom")}
+            </a> - {$this->al->__get("nb")} pistes pour une durée de {$this->al->__get("dureeT")}s :
+            <br>
+            $pistes";
+}
 }

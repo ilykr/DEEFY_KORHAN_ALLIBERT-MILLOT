@@ -7,8 +7,8 @@ use iutnc\deefy\audio\tracks\AudioTrack;
 
 class Playlist extends AudioList {
 
-    public function __construct(string $nom, array $pistes = []) {
-        parent::__construct($nom, $pistes);
+    public function __construct(string $nom, int $id, array $pistes = []) {
+        parent::__construct($nom, $id,$pistes);
     }
 
     function add_track(AudioTrack $piste): void

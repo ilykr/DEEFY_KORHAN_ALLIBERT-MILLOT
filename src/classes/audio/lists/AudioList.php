@@ -14,9 +14,11 @@ class AudioList {
     protected int $nb = 0;
     protected int $dureeT = 0;
     protected array $pistes;
+    protected int $id;
 
-    public function __construct(string $nom, array $pistes = []) {
+    public function __construct(string $nom,int $id, array $pistes = []) {
         $this->nom = $nom;
+        $this->id=$id;
         $this->pistes = $pistes;
         $this->nb = count($pistes);
         foreach ($pistes as $piste) {

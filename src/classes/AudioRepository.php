@@ -2,14 +2,9 @@
 
 namespace iutnc\deefy;
 
-require_once('classes/audio/lists/Album.php');
-require_once('classes/audio/lists/Playlist.php');
-require_once('classes/audio/tracks/AlbumTrack.php');
-require_once('classes/audio/tracks/PodcastTrack.php');
-
-
 
 use iutnc\deefy\audio\lists\Playlist;
+use iutnc\deefy\audio\tracks\AudioTrack;
 
 class AudioRepository
 {
@@ -61,9 +56,9 @@ class AudioRepository
         $stmt->execute(['id' => $id]);
         $rep=$stmt->fetch();
         if ($rep===false) {
-            return new Playlist("",[]);
+            return new Playlist("",[],0);
         }
-        $p=new Playlist($rep[1],[]);
+        $p=new Playlist($rep[1],$rep[0],[]);
         $query= "SELECT titre,genre,audio,duree FROM piste WHERE id_playlist=:id";
         $stmt = $this->pdo->prepare($query);
         $stmt->execute(['id' => $id]);
@@ -77,9 +72,30 @@ class AudioRepository
                 $ans[]=$a;
             }
 
-        $p->addTracks($ans);
+        $p->add_tracks($ans);
         
         return $p;
+    }
+
+
+    public function creerPlaylist(string $nom):int{
+        $query="INSERT INTO playlist (nom) VALUES (:nom)";
+        $stmt = $this->pdo->prepare($query);
+        $stmt->execute(['nom' => $nom]);
+        $query="SELECT MAX(ID) FROM playlist";
+        $stmt = $this->pdo->prepare($query);
+        $stmt->execute();
+        $rep=$stmt->fetch();
+        return $rep[0];
+    }
+
+    public function ajouterPiste(string $titre,?string $genre,int $duree,string $audio,?string $album,?int $annee,?int $numero,string $artiste,int $idPlaylist): void {
+
+        $query = "INSERT INTO piste (titre, genre, duree, audio, album, annee, numero, artiste, id_playlist) VALUES (:titre, :genre, :duree, :audio, :album, :annee, :numero, :artiste, :id_playlist)";
+
+        $stmt = $this->pdo->prepare($query);
+
+        $stmt->execute(['titre' => $titre,'genre' => $genre,'duree' => $duree,'audio' => $audio,'album' => $album,'annee' => $annee,'numero' => $numero,'artiste' => $artiste,'id_playlist' => $idPlaylist]);
     }
 /*
     public function ecrireTouite(string $utilisateur, string $texte, array $tags,int $idimg){

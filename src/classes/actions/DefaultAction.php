@@ -6,6 +6,8 @@ declare (strict_types=1);
 namespace iutnc\deefy\actions;
 
 use iutnc\deefy\AudioRepository;
+use iutnc\deefy\audio\render\PlaylistRenderer;
+use iutnc\deefy\audio\lists\Playlist;
 
 
 class DefaultAction extends Action
@@ -27,6 +29,12 @@ class DefaultAction extends Action
 
         if ($nbAffiches === 0) {
             $html .= '<p>Aucune playlist.</p>';
+        }else{
+            foreach($play as $elt){
+                $rendered = new PlaylistRenderer($elt);
+                $html.=$rendered->render();
+            }
+            
         }
 
         return $html;
