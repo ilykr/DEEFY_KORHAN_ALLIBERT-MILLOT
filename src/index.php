@@ -28,6 +28,9 @@ $pdo=AudioRepository::setConfig('config.db.ini');
 $repository=AudioRepository::getInstance($pdo);
 
 session_start();
+if (!isset($_SESSION['id'])) {
+    $_SESSION['id'] = 2;
+}
 
 $disp=new Dispatcher();
 $disp->addDispatch('default',DefaultAction::class);
