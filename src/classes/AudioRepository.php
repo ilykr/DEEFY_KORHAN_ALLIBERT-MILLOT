@@ -24,7 +24,7 @@ class AudioRepository
     }
 
     public static function setConfig(string $file) {
-        $conf = parse_ini_file('../../'.$file);
+        $conf = parse_ini_file('../'.$file);
         if ($conf === false) {
             throw new \Exception("Error reading configuration file");
         }
